@@ -2,7 +2,6 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-HOME_SRC="$ROOT/home"
 CONFIG_SRC="$ROOT/.config"
 BACKUP_ROOT="$HOME/.dotfiles-backup"
 
@@ -62,8 +61,6 @@ export -f link_file
 link_tree() {
   local src_root="$1"
   local dst_root="$2"
-  local os
-  os="$(uname -s)"
 
   if [[ ! -d "$src_root" ]]; then
     return
@@ -71,21 +68,38 @@ link_tree() {
 
   while IFS= read -r -d '' src; do
     rel="${src#$src_root/}"
-    if [[ "$os" == "Darwin" && "$src_root" == "$CONFIG_SRC" && "$rel" == "ghostty/config" ]]; then
-      continue
-    fi
     dst="$dst_root/$rel"
     link_file "$src" "$dst"
   done < <(find "$src_root" -type f -print0)
 }
 
-link_tree "$HOME_SRC" "$HOME"
 link_tree "$CONFIG_SRC" "$HOME/.config"
 
-# Ghostty uses a macOS-specific config path.
-ghostty_src="$CONFIG_SRC/ghostty/config"
-if [[ -f "$ghostty_src" && "$(uname -s)" == "Darwin" ]]; then
-  link_file "$ghostty_src" "$HOME/Library/Application Support/com.mitchellh.ghostty/config"
+# Link XDG-stored configs to legacy locations where needed.
+if [[ -f "$CONFIG_SRC/zsh/.zshrc" ]]; then
+  link_file "$CONFIG_SRC/zsh/.zshrc" "$HOME/.zshrc"
+fi
+if [[ -f "$CONFIG_SRC/zsh/.zprofile" ]]; then
+  link_file "$CONFIG_SRC/zsh/.zprofile" "$HOME/.zprofile"
+fi
+if [[ -f "$CONFIG_SRC/zsh/.zshenv" ]]; then
+  link_file "$CONFIG_SRC/zsh/.zshenv" "$HOME/.zshenv"
+fi
+if [[ -f "$CONFIG_SRC/git/config" ]]; then
+  link_file "$CONFIG_SRC/git/config" "$HOME/.gitconfig"
+fi
+if [[ -f "$CONFIG_SRC/tmux/tmux.conf" ]]; then
+  link_file "$CONFIG_SRC/tmux/tmux.conf" "$HOME/.tmux.conf"
+fi
+
+# macOS app-specific config paths.
+if [[ "$(uname -s)" == "Darwin" ]]; then
+  if [[ -f "$CONFIG_SRC/ghostty/config" ]]; then
+    link_file "$CONFIG_SRC/ghostty/config" "$HOME/Library/Application Support/com.mitchellh.ghostty/config"
+  fi
+  if [[ -f "$CONFIG_SRC/lazygit/config.yml" ]]; then
+    link_file "$CONFIG_SRC/lazygit/config.yml" "$HOME/Library/Application Support/lazygit/config.yml"
+  fi
 fi
 
 if (( APPLY )); then

@@ -3,12 +3,12 @@
 Personal dotfiles with a safe, plug-and-play installer.
 
 ## What’s included
-- zsh: `.zshrc`, `.zprofile`, `.zshenv`
-- git: `.gitconfig`
-- tmux: `.tmux.conf`
+- zsh: `~/.config/zsh/{.zshrc,.zprofile,.zshenv}`
+- git: `~/.config/git/config`
+- tmux: `~/.config/tmux/tmux.conf`
 - Neovim: `~/.config/nvim/`
-- LazyGit: `~/Library/Application Support/lazygit/config.yml`
-- Ghostty: `~/Library/Application Support/com.mitchellh.ghostty/config` (macOS)
+- LazyGit: `~/.config/lazygit/config.yml` (also linked to macOS path)
+- Ghostty: `~/.config/ghostty/config` (also linked to macOS path)
 
 ## Install
 Dry run (default):
@@ -26,6 +26,7 @@ Apply symlinks (backs up existing files first):
 Backups are stored in `~/.dotfiles-backup/<timestamp>/`.
 
 ## Layout
-`home/` mirrors paths under `$HOME` for classic dotfiles.
-`.config/` holds XDG-style configs (e.g. `nvim`, `ghostty`).
-On macOS, `ghostty/config` is also linked to `~/Library/Application Support/com.mitchellh.ghostty/config`.
+`.config/` holds all canonical configs.
+The installer links legacy paths (e.g. `~/.zshrc`, `~/.gitconfig`, `~/.tmux.conf`)
+to their equivalents under `.config/`. On macOS it also links Ghostty and LazyGit
+to their `~/Library/Application Support/...` paths.
