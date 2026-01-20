@@ -91,6 +91,9 @@ fi
 if [[ -f "$CONFIG_SRC/tmux/tmux.conf" ]]; then
   link_file "$CONFIG_SRC/tmux/tmux.conf" "$HOME/.tmux.conf"
 fi
+if [[ -f "$CONFIG_SRC/tmux/tmux.conf.local" ]]; then
+  link_file "$CONFIG_SRC/tmux/tmux.conf.local" "$HOME/.tmux.conf.local"
+fi
 
 # macOS app-specific config paths.
 if [[ "$(uname -s)" == "Darwin" ]]; then

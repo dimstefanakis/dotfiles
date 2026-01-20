@@ -7,6 +7,7 @@ Personal dotfiles with a safe, plug-and-play installer.
 - git: `~/.config/git/config`
 - Starship: `~/.config/starship.toml`
 - tmux: `~/.config/tmux/tmux.conf`
+- tmux local: `~/.config/tmux/tmux.conf.local` (linked to `~/.tmux.conf.local`)
 - fish: `~/.config/fish/config.fish`
 - oh-my-fish: `~/.config/omf/` (after install)
 - Neovim: `~/.config/nvim/`
