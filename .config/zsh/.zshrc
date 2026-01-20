@@ -39,3 +39,6 @@ export PATH=$PATH:$HOME/.maestro/bin
 
 # bun completions
 [ -s "/Users/dimitrisstefanakis/.bun/_bun" ] && source "/Users/dimitrisstefanakis/.bun/_bun"
+
+# Starship prompt
+command -v starship >/dev/null && eval "$(starship init zsh)"

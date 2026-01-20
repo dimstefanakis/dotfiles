@@ -5,7 +5,10 @@ Personal dotfiles with a safe, plug-and-play installer.
 ## What’s included
 - zsh: `~/.config/zsh/{.zshrc,.zprofile,.zshenv}`
 - git: `~/.config/git/config`
+- Starship: `~/.config/starship.toml`
 - tmux: `~/.config/tmux/tmux.conf`
+- fish: `~/.config/fish/config.fish`
+- oh-my-fish: `~/.config/omf/` (after install)
 - Neovim: `~/.config/nvim/`
 - LazyGit: `~/.config/lazygit/config.yml` (also linked to macOS path)
 - Ghostty: `~/.config/ghostty/config` (also linked to macOS path)

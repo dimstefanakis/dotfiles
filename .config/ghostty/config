@@ -43,3 +43,5 @@
 # resize-overlay-duration = 4s 200ms
 theme = TokyoNight
 keybind = shift+enter=text:\n
+# Use fish for Ghostty only (keeps login shell unchanged)
+command = /opt/homebrew/bin/fish
