@@ -1,0 +1,7 @@
+[user]
+	email = jimstef@outlook.com
+	name = Dimitris
+[credential]
+	helper = osxkeychain
+[delta]
+	max-line-length = 0

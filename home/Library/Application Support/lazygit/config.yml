@@ -1,0 +1,5 @@
+git:
+  pagers:
+    - pager: "delta --side-by-side --paging=never"
+      colorArg: always
+
